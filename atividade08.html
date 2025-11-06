@@ -1,0 +1,80 @@
+Aula 08
+<h1><br>Willamy Barbosa</br></h1>
+Questão 01
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Temperatura</title>
+</head>
+<body>
+  <h2>Conversão de Celsius para Fahrenheit</h2>
+  <form id="formTemperatura">
+    <label>Temperatura em Celsius:
+      <input type="number" step="0.1" id="celsius" required>
+    </label><br><br>
+    <button type="submit">Converter</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formTemperatura").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Recebe a temperatura em Celsius
+      let celsius = parseFloat(document.getElementById("celsius").value);
+
+      // Converte para Fahrenheit usando a fórmula
+      let fahrenheit = (celsius * 9 / 5) + 32;
+
+      // Exibe o resultado na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Temperatura em Fahrenheit:</strong> ${fahrenheit.toFixed(2)} °F</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 02
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Reajuste Salarial</title>
+</head>
+<body>
+  <h2>Calculadora de Reajuste Salarial</h2>
+  <form id="formSalario">
+    <label>Salário-base (R$):
+      <input type="number" step="0.01" id="salarioBase" required>
+    </label><br><br>
+
+    <label>Percentual de aumento (%):
+      <input type="number" step="0.01" id="percentualAumento" required>
+    </label><br><br>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formSalario").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Recebe os valores do formulário
+      let salarioBase = parseFloat(document.getElementById("salarioBase").value);
+      let percentualAumento = parseFloat(document.getElementById("percentualAumento").value);
+
+      // Calcula o salário final com reajuste
+      let salarioFinal = salarioBase + (salarioBase * (percentualAumento / 100));
+
+      // Exibe o resultado na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Salário com reajuste:</strong> R$ ${salarioFinal.toFixed(2)}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
